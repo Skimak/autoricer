@@ -69,6 +69,7 @@ if [ "$EUID" -ne 0 ]; then
 	exit 1
 fi
 
+distro_update
 source customsetup.sh
 
 if [ "$1" = "install" ]; then
