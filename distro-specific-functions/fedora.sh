@@ -1,7 +1,7 @@
 #!/bin/bash
 
 distro_update() {
-	dnf upgrade --refresh
+	dnf -y upgrade --refresh
 }
 
 distro_install() {
