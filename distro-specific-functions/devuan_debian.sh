@@ -2,7 +2,7 @@
 
 distro_update() { 
 	apt-get update && 
-	apt-get upgrade
+	apt-get -y upgrade
 }
 
 distro_install() {
@@ -10,5 +10,5 @@ distro_install() {
 }
 
 distro_description() {
-	apt-cache show $1 2>/dev/null | grep -m 1 -E "^Description" | cut -d ' ' -f 2-
+	apt-cache show "$1" 2>/dev/null | grep -m 1 -oP '^Description(-en)?: \K.*'
 }

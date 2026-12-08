@@ -9,5 +9,5 @@ distro_install() {
 }
 
 distro_description() {
-	dnf info -q $1 2>/dev/null | grep -m 1 -E "^Summary" | cut -d ':' -f 2- | sed 's/^ *//'
+	dnf info -q "$1" 2>/dev/null | grep -m 1 -oP '^Summary\s*:\s*\K.*'
 }
